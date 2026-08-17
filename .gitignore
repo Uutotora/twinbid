@@ -35,6 +35,9 @@ yarn-error.log*
 .vercel
 
 /dist/
+/v2/dist/
+/v2/node_modules/
+/v2/*.tsbuildinfo
 /.wrangler/
 /outputs/
 /work/
