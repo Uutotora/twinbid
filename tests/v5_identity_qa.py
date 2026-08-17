@@ -17,12 +17,17 @@ def inside(outer, inner, tolerance=2):
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True)
     for theme in ("light", "carbon"):
-        for width, height in ((320, 700), (390, 844), (768, 960), (1440, 1000), (1920, 1080)):
+        for width, height in ((320, 700), (390, 844), (768, 960), (1024, 800), (1440, 1000), (1920, 1080)):
             page = browser.new_page(viewport={"width": width, "height": height})
             page.goto(f"http://127.0.0.1:3000/?theme={theme}", wait_until="networkidle")
             page.wait_for_timeout(900)
 
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), f"horizontal overflow {theme} {width}"
+            if width >= 1000:
+                header_items = [page.locator(selector).bounding_box() for selector in (".site-header .brand", ".desktop-nav", ".theme-switcher", ".header-actions")]
+                assert all(header_items)
+                for left, right in zip(header_items, header_items[1:]):
+                    assert left["x"] + left["width"] <= right["x"] + 1, f"header collision {theme} {width}"
             headline = page.locator(".hero-title").bounding_box()
             assert headline and headline["x"] >= 0 and headline["x"] + headline["width"] <= width + 1
 

@@ -35,6 +35,7 @@ Mint retains brand recognition. Signal lime is reserved for outcomes, offers, an
 - Data: system monospace, tabular numerals where values align.
 - Hero: maximum three short lines on wide desktop and up to five optically balanced lines on narrow mobile; no clipped glyphs.
 - Body measure: 60–72 characters; mobile body never below 16px.
+- Header navigation uses a confident 14–15px UI scale on desktop; the brand and primary action are one step larger so the navigation never reads as fine print.
 
 ## Layout
 
