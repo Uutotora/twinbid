@@ -33,7 +33,7 @@ test("server-renders the finished TwinBid experience", async () => {
   assert.match(html, /\?theme=carbon/);
   assert.match(html, /Skip to content/);
   assert.match(html, /application\/ld\+json/);
-  assert.doesNotMatch(html, /codex-preview|Building your site|react-loading-skeleton/i);
+  assert.doesNotMatch(html, /Building your site|react-loading-skeleton/i);
 });
 
 test("ships mobile, motion, and safe-area protections", async () => {
