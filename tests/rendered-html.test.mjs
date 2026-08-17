@@ -22,6 +22,8 @@ test("server-renders the finished TwinBid experience", async () => {
   assert.match(html, /Media buying/);
   assert.match(html, /signal speed/);
   assert.match(html, /1M\+/);
+  assert.match(html, /2B/);
+  assert.match(html, /web and in-app traffic/);
   assert.match(html, /CPC/);
   assert.match(html, /CPM/);
   assert.match(html, /Popunder/);
@@ -44,7 +46,7 @@ test("ships mobile, motion, and safe-area protections", async () => {
   assert.match(css, /@media \(max-width: 22rem\)/);
   assert.match(css, /mask-image/);
   assert.match(css, /data-theme="carbon"/);
-  assert.match(css, /data-theme="signal"/);
+  assert.doesNotMatch(css, /data-theme="signal"/);
   assert.match(motion, /ScrollTrigger/);
   assert.match(motion, /prefers-reduced-motion/);
   assert.doesNotMatch(css, /transition:\s*all/);

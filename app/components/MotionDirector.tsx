@@ -66,6 +66,15 @@ export function MotionDirector() {
           scrollTrigger: { trigger: ".pulse-chart", start: "top 84%", once: true },
         });
 
+        gsap.fromTo(".type-kicker span", {
+          clipPath: "inset(0 100% 0 0)",
+        }, {
+          clipPath: "inset(0 0% 0 0)",
+          duration: 1.05,
+          ease: "steps(22)",
+          scrollTrigger: { trigger: ".type-kicker", start: "top 86%", once: true },
+        });
+
         media.add("(min-width: 1000px) and (prefers-reduced-motion: no-preference)", () => {
           gsap.to(".campaign-console", {
             yPercent: -9,
@@ -86,8 +95,9 @@ export function MotionDirector() {
               .to(steps[index - 1], { opacity: 0, y: -28, duration: 0.28 })
               .fromTo(step, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.38 }, "<")
               .to(".story-progress i", { scaleX: (index + 1) / steps.length, duration: 0.38 }, "<")
-              .to(".routing-gate", { xPercent: index * 22, duration: 0.38 }, "<")
-              .to(".route-result", { y: index * -2, duration: 0.38 }, "<")
+              .to(".signal-block-sources", { y: index * -7, rotate: index % 2 ? -1 : 1, duration: 0.38 }, "<")
+              .to(".signal-block-core", { rotate: index % 2 ? 2 : -2, scale: 1 + index * 0.018, duration: 0.38 }, "<")
+              .to(".signal-block-result", { scale: 1 + index * 0.015, duration: 0.38 }, "<")
               .call(() => {
                 const label = document.querySelector<HTMLElement>("[data-machine-label]");
                 if (label) label.textContent = labels[index];
@@ -104,9 +114,10 @@ export function MotionDirector() {
           formatCopies.forEach((copy, index) => {
             if (index === 0) return;
             formatTimeline
-              .to([formatCopies[index - 1], formatScenes[index - 1]], { opacity: 0, y: -22, duration: 0.24 })
-              .fromTo(copy, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.4 }, "<")
-              .fromTo(formatScenes[index], { opacity: 0, y: 28, scale: 0.985 }, { opacity: 1, y: 0, scale: 1, duration: 0.4 }, "<")
+              .to(formatCopies[index - 1], { opacity: 0, y: -18, duration: 0.14 })
+              .fromTo(copy, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.28 })
+              .to(formatScenes[index - 1], { opacity: 0, y: -18, duration: 0.32 }, "<")
+              .fromTo(formatScenes[index], { opacity: 0, y: 24, scale: 0.985 }, { opacity: 1, y: 0, scale: 1, duration: 0.32 }, "<")
               .to(formatProgress[index], { backgroundColor: "#38d6ba", duration: 0.12 }, "<");
           });
 

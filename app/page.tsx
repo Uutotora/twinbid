@@ -8,15 +8,15 @@ import { FormatShowcase } from "./components/FormatShowcase";
 export const metadata: Metadata = {
   title: "TwinBid — Performance traffic, in one intelligent workspace",
   description:
-    "Buy CPC and CPM traffic from 1M+ websites, launch campaigns, prepare creatives with AI tools, and analyze performance in one TwinBid workspace.",
+    "Buy global web and in-app traffic, launch CPC and CPM campaigns, track conversions, and analyze spend and revenue in one TwinBid workspace.",
 };
 
 const platformUrl = "https://twinbid.io/";
 
 const proof = [
-  ["1M+", "websites in reach"],
+  ["2B", "available impressions per day"],
   ["CPC / CPM", "flexible buying models"],
-  ["Hundreds", "of ad networks, one access point"],
+  ["Web + in-app", "global advertising inventory"],
 ];
 
 const story = [
@@ -81,8 +81,12 @@ export default function Home() {
 
             <div className="bidstream" aria-hidden="true">
               <div className="bidstream-track">
-                {["CPM · DISPLAY", "CPC · NATIVE", "QUALITY PASS", "TARGET MATCH", "CAMPAIGN READY", "CPM · DISPLAY", "CPC · NATIVE", "QUALITY PASS"].map((item, index) => (
-                  <span className="signal-pill" key={`${item}-${index}`}>{item}</span>
+                {[0, 1].map((group) => (
+                  <div className="bidstream-group" key={group}>
+                    {["CPM · DISPLAY", "CPC · NATIVE", "QUALITY PASS", "TARGET MATCH", "CAMPAIGN READY"].map((item) => (
+                      <span className="signal-pill" key={`${group}-${item}`}>{item}</span>
+                    ))}
+                  </div>
                 ))}
               </div>
             </div>
@@ -90,7 +94,7 @@ export default function Home() {
             <div className="hero-lower">
               <div className="hero-pitch">
                 <p className="hero-lede">
-                  Buy traffic from <strong>1M+ websites</strong>, build campaigns with AI-assisted creative tools, and understand performance without switching platforms.
+                  Buy global <strong>web and in-app traffic</strong>, launch campaigns, and track conversions, spend, and revenue without switching platforms.
                 </p>
                 <div className="hero-actions">
                   <a className="button button-ink magnetic" href={platformUrl}>
@@ -109,7 +113,7 @@ export default function Home() {
 
         <section className="proof-strip" id="proof" aria-label="TwinBid platform facts">
           <div className="page-shell proof-grid">
-            <p>Fragmented traffic.<br /><strong>One operating layer.</strong></p>
+            <p>Global traffic.<br /><strong>One operating layer.</strong></p>
             {proof.map(([value, label]) => (
               <div className="proof-item" key={value}>
                 <strong>{value}</strong><span>{label}</span>
@@ -136,23 +140,22 @@ export default function Home() {
                 <div className="story-progress" aria-hidden="true"><i /></div>
               </div>
 
-              <div className="signal-machine" aria-label="TwinBid signal routing interface">
+              <div className="signal-machine signal-block-machine" aria-label="TwinBid turns fragmented traffic into focused delivery">
                 <div className="routing-topline"><span>Signal routing / Live</span><b><i /> Quality layer active</b></div>
-                <div className="routing-board" aria-hidden="true">
-                  <div className="route-labels"><span>SUPPLY</span><span>INTELLIGENCE</span><span>DELIVERY</span></div>
-                  <div className="route-lanes">
+                <div className="signal-block-canvas" aria-hidden="true">
+                  <div className="signal-block-sources">
                     {[
-                      ["01", "Publisher supply", "DISPLAY"],
-                      ["02", "Ad networks", "NATIVE"],
-                      ["03", "Campaign intent", "CPC / CPM"],
-                    ].map(([index, source, format]) => (
-                      <div className="route-lane" key={index}>
-                        <span className="route-index">{index}</span><strong>{source}</strong><i /><em>{format}</em>
+                      ["01", "PUBLISHER", "SUPPLY"],
+                      ["02", "AD NETWORK", "TRAFFIC"],
+                      ["03", "CAMPAIGN", "INTENT"],
+                    ].map(([index, first, second]) => (
+                      <div className="signal-source-block" key={index}>
+                        <small>{index}</small><strong>{first}<br />{second}</strong><span>→</span>
                       </div>
                     ))}
                   </div>
-                  <div className="routing-gate"><img src="/twinbid-mark.svg" width="38" height="38" alt="" loading="lazy" /><span>TWINBID</span></div>
-                  <div className="route-result"><small>LIVE STATE</small><strong data-machine-label>{story[0].label}</strong><span><i /> Ready for delivery</span></div>
+                  <div className="signal-block-core"><img src="/twinbid-mark.svg" width="48" height="48" alt="" loading="lazy" /><small>TWINBID</small><strong>INTELLIGENCE<br />LAYER</strong></div>
+                  <div className="signal-block-result"><small>LIVE OUTPUT</small><strong data-machine-label>{story[0].label}</strong><span><i /> READY FOR DELIVERY</span></div>
                 </div>
                 <div className="routing-footer"><span>FILTER</span><span>ROUTE</span><span>LEARN</span><b>03 SIGNALS / 01 WORKSPACE</b></div>
               </div>
@@ -162,9 +165,9 @@ export default function Home() {
 
         <section className="product-section" id="product" aria-labelledby="product-title">
           <div className="page-shell product-intro reveal-group">
-            <p className="section-kicker">The product, not a promise</p>
+            <p className="section-kicker type-kicker"><span>A product, not a promise</span></p>
             <h2 id="product-title" data-kinetic>See the whole campaign.<br /><em>Then move.</em></h2>
-            <p>TwinBid puts buying, creative preparation, traffic controls, and analytics in one continuous workspace.</p>
+            <p>Fund the balance, set targeting, add conversion tracking, and launch independently—or bring in the TwinBid team to help optimize.</p>
           </div>
           <ProductWorkspace />
         </section>

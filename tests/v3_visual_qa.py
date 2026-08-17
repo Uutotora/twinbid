@@ -26,7 +26,7 @@ with sync_playwright() as p:
 
         page.close()
 
-    for theme in ("carbon", "signal"):
+    for theme in ("carbon",):
         for width, height in ((390, 844), (1440, 1000)):
             page = browser.new_page(viewport={"width": width, "height": height})
             page.goto(f"http://127.0.0.1:3000/?theme={theme}", wait_until="networkidle")

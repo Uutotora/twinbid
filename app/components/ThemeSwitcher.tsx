@@ -1,13 +1,12 @@
 const themes = [
   { id: "light", label: "Light" },
   { id: "carbon", label: "Carbon" },
-  { id: "signal", label: "Signal" },
 ] as const;
 
 export function ThemeSwitcher() {
   return (
     <div className="theme-switcher" aria-label="Choose visual theme">
-      <span className="theme-label">Canvas</span>
+      <span className="theme-label">Theme</span>
       <div className="theme-options">
         {themes.map((theme) => (
           <a

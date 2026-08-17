@@ -16,13 +16,13 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://twinbid.io"),
   title: { default: "TwinBid — Performance traffic, in one intelligent workspace", template: "%s | TwinBid" },
-  description: "Buy CPC and CPM traffic from 1M+ websites, create campaigns with AI-assisted tools, and analyze performance in one workspace.",
+  description: "Buy global web and in-app traffic, launch CPC and CPM campaigns, track conversions, and analyze spend and revenue in one workspace.",
   alternates: { canonical: "/" },
   icons: { icon: "/twinbid-mark.svg", shortcut: "/twinbid-mark.svg" },
   openGraph: {
     type: "website", url: "/", siteName: "TwinBid",
     title: "TwinBid — Media buying moves at signal speed",
-    description: "Performance traffic, creative tools, campaign control, and analytics — one intelligent workspace.",
+    description: "Global web and in-app traffic, campaign control, conversion tracking, and analytics — one intelligent workspace.",
     images: [{ url: "/og-v2.jpg", width: 1200, height: 630, alt: "TwinBid performance traffic platform" }],
   },
   twitter: { card: "summary_large_image", title: "TwinBid — Media buying moves at signal speed", description: "Performance traffic in one intelligent workspace.", images: ["/og-v2.jpg"] },
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const themeScript = `(function(){try{var allowed=['light','carbon','signal'];var query=new URLSearchParams(location.search).get('theme');var saved=localStorage.getItem('twinbid-theme');var theme=allowed.includes(query)?query:(allowed.includes(saved)?saved:'light');if(allowed.includes(query)){localStorage.setItem('twinbid-theme',query)}document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme==='carbon'?'dark':'light';var meta=document.querySelector('meta[name="theme-color"]');if(meta){meta.content=theme==='carbon'?'#0c110f':theme==='signal'?'#d7ff70':'#f2f4ef'}}catch(e){document.documentElement.dataset.theme='light';}})();`;
+  const themeScript = `(function(){try{var allowed=['light','carbon'];var query=new URLSearchParams(location.search).get('theme');var saved=localStorage.getItem('twinbid-theme');var theme=allowed.includes(query)?query:(allowed.includes(saved)?saved:'light');if(allowed.includes(query)){localStorage.setItem('twinbid-theme',query)}document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme==='carbon'?'dark':'light';var meta=document.querySelector('meta[name="theme-color"]');if(meta){meta.content=theme==='carbon'?'#0c110f':'#f2f4ef'}}catch(e){document.documentElement.dataset.theme='light';}})();`;
   return (
     <html lang="en" className={`${manrope.variable} ${syne.variable}`} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
