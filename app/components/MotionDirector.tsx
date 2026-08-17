@@ -19,8 +19,8 @@ export function MotionDirector() {
         const intro = gsap.timeline({ defaults: { ease: "expo.out" } });
         intro
           .from(".site-header", { yPercent: -100, duration: 0.8 })
-          .from(".hero-kicker", { y: 16, opacity: 0, duration: 0.55 }, "-=0.35")
           .from(".hero-word > span", { yPercent: 115, rotate: 2, duration: 1.05, stagger: 0.09 }, "-=0.3")
+          .from(".bidstream", { xPercent: 6, opacity: 0, duration: 0.65 }, "-=0.62")
           .from(".hero-pitch", { y: 24, opacity: 0, duration: 0.7 }, "-=0.58")
           .from(".campaign-console", { y: 70, rotateX: 10, opacity: 0, duration: 1.15 }, "-=0.8")
           .from(".scroll-cue", { opacity: 0, duration: 0.4 }, "-=0.3");
@@ -84,7 +84,21 @@ export function MotionDirector() {
           });
 
           const steps = gsap.utils.toArray<HTMLElement>("[data-story-step]");
-          const labels = ["Traffic connected", "Traffic filtered", "Campaign live", "Signal understood"];
+          const stages = [
+            { label: "Traffic connected", core: "CONNECT", status: "GLOBAL SUPPLY ONLINE", color: "#d7ff70" },
+            { label: "Traffic filtered", core: "FILTER", status: "QUALITY LAYER ACTIVE", color: "#38d6ba" },
+            { label: "Campaign live", core: "DELIVER", status: "READY FOR DELIVERY", color: "#f2f4ef" },
+            { label: "Signal understood", core: "LEARN", status: "PERFORMANCE LOOP ACTIVE", color: "#a8f2df" },
+          ];
+          const updateStage = (stageIndex: number) => {
+            const stage = stages[stageIndex];
+            const label = document.querySelector<HTMLElement>("[data-machine-label]");
+            const core = document.querySelector<HTMLElement>("[data-core-state]");
+            const status = document.querySelector<HTMLElement>("[data-output-status]");
+            if (label) label.textContent = stage.label;
+            if (core) core.textContent = stage.core;
+            if (status) status.textContent = stage.status;
+          };
           const storyTimeline = gsap.timeline({
             scrollTrigger: { trigger: ".flow-story", start: "top top", end: "+=280%", scrub: 0.8, pin: ".flow-sticky", anticipatePin: 1 },
           });
@@ -95,13 +109,15 @@ export function MotionDirector() {
               .to(steps[index - 1], { opacity: 0, y: -28, duration: 0.28 })
               .fromTo(step, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.38 }, "<")
               .to(".story-progress i", { scaleX: (index + 1) / steps.length, duration: 0.38 }, "<")
-              .to(".signal-block-sources", { y: index * -7, rotate: index % 2 ? -1 : 1, duration: 0.38 }, "<")
-              .to(".signal-block-core", { rotate: index % 2 ? 2 : -2, scale: 1 + index * 0.018, duration: 0.38 }, "<")
-              .to(".signal-block-result", { scale: 1 + index * 0.015, duration: 0.38 }, "<")
-              .call(() => {
-                const label = document.querySelector<HTMLElement>("[data-machine-label]");
-                if (label) label.textContent = labels[index];
-              });
+              .to(".signal-source-block", { x: (itemIndex) => (itemIndex - 1) * (index % 2 ? 8 : -6), y: (itemIndex) => (itemIndex - 1) * -5, rotate: (itemIndex) => (itemIndex - 1) * (index % 2 ? 1.2 : -.8), duration: 0.38, stagger: 0.025 }, "<")
+              .to(".signal-block-core", { rotate: index % 2 ? 1.4 : -1.4, scale: 1 + index * 0.012, duration: 0.38 }, "<")
+              .to(".signal-block-result", {
+                scale: 1 + index * 0.01,
+                backgroundColor: stages[index].color,
+                duration: 0.38,
+                onStart: () => updateStage(index),
+                onReverseComplete: () => updateStage(index - 1),
+              }, "<");
           });
 
           const formatCopies = gsap.utils.toArray<HTMLElement>("[data-format-copy]");

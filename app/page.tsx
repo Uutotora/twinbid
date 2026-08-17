@@ -19,30 +19,49 @@ const proof = [
   ["Web + in-app", "global advertising inventory"],
 ];
 
+const heroTape = [
+  ["PLATFORM", "PERFORMANCE TRAFFIC"],
+  ["SCALE", "2B IMPRESSIONS / DAY"],
+  ["INVENTORY", "GLOBAL WEB + IN-APP"],
+  ["BUYING", "CPC + CPM"],
+  ["FORMATS", "NATIVE · BANNER · PUSH"],
+  ["CONTROL", "CONVERSION TRACKING"],
+  ["WORKSPACE", "ONE ACCOUNT · ONE BALANCE · ONE VIEW"],
+  ["QUALITY", "FILTER · ROUTE · LEARN"],
+];
+
 const story = [
   {
     overline: "01 / ACCESS",
     title: "One entrance to a fragmented market.",
     copy: "Reach traffic aggregated from hundreds of advertising networks without rebuilding the same campaign across dozens of interfaces.",
     label: "Traffic connected",
+    core: "CONNECT",
+    status: "GLOBAL SUPPLY ONLINE",
   },
   {
     overline: "02 / QUALITY",
     title: "Every signal passes through a quality layer.",
     copy: "TwinBid filters suspicious activity before it becomes wasted attention, keeping campaign operations focused on useful traffic.",
     label: "Traffic filtered",
+    core: "FILTER",
+    status: "QUALITY LAYER ACTIVE",
   },
   {
     overline: "03 / CONTROL",
     title: "The campaign stays in your hands.",
     copy: "Choose CPC or CPM, configure targeting and budgets, prepare creatives, and keep the entire launch path in one workspace.",
     label: "Campaign live",
+    core: "DELIVER",
+    status: "READY FOR DELIVERY",
   },
   {
     overline: "04 / PERFORMANCE",
     title: "Learning becomes the next action.",
     copy: "Read campaign analytics beside the controls that shape delivery, then act on what the signal is telling you.",
     label: "Signal understood",
+    core: "LEARN",
+    status: "PERFORMANCE LOOP ACTIVE",
   },
 ];
 
@@ -67,12 +86,6 @@ export default function Home() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-noise" aria-hidden="true" />
           <div className="page-shell hero-inner">
-            <div className="hero-kicker">
-              <span className="status-light" />
-              Performance traffic platform
-              <span className="hero-kicker-tail">One account · one balance · one view</span>
-            </div>
-
             <h1 id="hero-title" className="hero-title" aria-label="Media buying moves at signal speed">
               <span className="hero-word"><span>Media buying</span></span>
               <span className="hero-word"><span>moves at</span></span>
@@ -83,8 +96,10 @@ export default function Home() {
               <div className="bidstream-track">
                 {[0, 1].map((group) => (
                   <div className="bidstream-group" key={group}>
-                    {["CPM · DISPLAY", "CPC · NATIVE", "QUALITY PASS", "TARGET MATCH", "CAMPAIGN READY"].map((item) => (
-                      <span className="signal-pill" key={`${group}-${item}`}>{item}</span>
+                    {heroTape.map(([label, value], index) => (
+                      <span className="signal-pill" data-tone={index % 4} key={`${group}-${label}`}>
+                        <small>{label}</small><strong>{value}</strong>
+                      </span>
                     ))}
                   </div>
                 ))}
@@ -141,7 +156,6 @@ export default function Home() {
               </div>
 
               <div className="signal-machine signal-block-machine" aria-label="TwinBid turns fragmented traffic into focused delivery">
-                <div className="routing-topline"><span>Signal routing / Live</span><b><i /> Quality layer active</b></div>
                 <div className="signal-block-canvas" aria-hidden="true">
                   <div className="signal-block-sources">
                     {[
@@ -154,10 +168,9 @@ export default function Home() {
                       </div>
                     ))}
                   </div>
-                  <div className="signal-block-core"><img src="/twinbid-mark.svg" width="48" height="48" alt="" loading="lazy" /><small>TWINBID</small><strong>INTELLIGENCE<br />LAYER</strong></div>
-                  <div className="signal-block-result"><small>LIVE OUTPUT</small><strong data-machine-label>{story[0].label}</strong><span><i /> READY FOR DELIVERY</span></div>
+                  <div className="signal-block-core"><img src="/twinbid-mark.svg" width="48" height="48" alt="" loading="lazy" /><small data-core-state>{story[0].core}</small><strong>INTELLIGENCE<br />LAYER</strong></div>
+                  <div className="signal-block-result"><small>LIVE OUTPUT</small><strong data-machine-label>{story[0].label}</strong><span><i /><b data-output-status>{story[0].status}</b></span></div>
                 </div>
-                <div className="routing-footer"><span>FILTER</span><span>ROUTE</span><span>LEARN</span><b>03 SIGNALS / 01 WORKSPACE</b></div>
               </div>
             </div>
           </div>
