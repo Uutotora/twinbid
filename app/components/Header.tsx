@@ -1,9 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
+import { ThemeSwitcher } from "./ThemeSwitcher";
 
 const platformUrl = "https://twinbid.io/";
 
 function NavigationLinks() {
-  return <><a href="#product">Product</a><a href="#workflow">How it works</a><a href="#capabilities">Capabilities</a></>;
+  return <><a href="#product">Product</a><a href="#formats">Formats</a><a href="#workflow">How it works</a><a href="#capabilities">Capabilities</a></>;
 }
 
 export function Header() {
@@ -15,6 +16,7 @@ export function Header() {
           <span translate="no">TwinBid</span>
         </a>
         <div className="desktop-nav"><NavigationLinks /></div>
+        <ThemeSwitcher />
         <div className="header-actions">
           <a className="sign-in" href={platformUrl}>Sign in</a>
           <a className="nav-cta" href={platformUrl}>Start now <ArrowUpRight aria-hidden="true" /></a>

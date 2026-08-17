@@ -3,6 +3,7 @@ import { ArrowUpRight, Check, MoveRight, Sparkles } from "lucide-react";
 import { Header } from "./components/Header";
 import { MotionDirector } from "./components/MotionDirector";
 import { CampaignConsole, ProductWorkspace } from "./components/ProductExperience";
+import { FormatShowcase } from "./components/FormatShowcase";
 
 export const metadata: Metadata = {
   title: "TwinBid — Performance traffic, in one intelligent workspace",
@@ -122,12 +123,12 @@ export default function Home() {
             <div className="page-shell flow-layout">
               <div className="flow-copy">
                 <p className="section-kicker light">How TwinBid works</p>
-                <h2 id="flow-title">From market noise<br />to a clear move.</h2>
+                <h2 id="flow-title" data-kinetic>From market noise<br />to a clear move.</h2>
                 <div className="story-steps">
                   {story.map((step, index) => (
                     <article className={`story-step${index === 0 ? " is-active" : ""}`} data-story-step key={step.overline}>
                       <span>{step.overline}</span>
-                      <h3>{step.title}</h3>
+                      <h3 data-kinetic>{step.title}</h3>
                       <p>{step.copy}</p>
                     </article>
                   ))}
@@ -135,20 +136,25 @@ export default function Home() {
                 <div className="story-progress" aria-hidden="true"><i /></div>
               </div>
 
-              <div className="signal-machine" aria-label="Visualization of traffic moving through TwinBid">
-                <div className="machine-grid" aria-hidden="true" />
-                <div className="machine-source source-a"><i />Publisher supply</div>
-                <div className="machine-source source-b"><i />Ad networks</div>
-                <div className="machine-source source-c"><i />Campaign intent</div>
-                <div className="machine-path path-a" /><div className="machine-path path-b" /><div className="machine-path path-c" />
-                <div className="machine-core">
-                  <img src="/twinbid-mark.svg" width="44" height="44" alt="" loading="lazy" />
-                  <span>TWINBID CORE</span>
-                  <strong data-machine-label>{story[0].label}</strong>
+              <div className="signal-machine" aria-label="TwinBid signal routing interface">
+                <div className="routing-topline"><span>Signal routing / Live</span><b><i /> Quality layer active</b></div>
+                <div className="routing-board" aria-hidden="true">
+                  <div className="route-labels"><span>SUPPLY</span><span>INTELLIGENCE</span><span>DELIVERY</span></div>
+                  <div className="route-lanes">
+                    {[
+                      ["01", "Publisher supply", "DISPLAY"],
+                      ["02", "Ad networks", "NATIVE"],
+                      ["03", "Campaign intent", "CPC / CPM"],
+                    ].map(([index, source, format]) => (
+                      <div className="route-lane" key={index}>
+                        <span className="route-index">{index}</span><strong>{source}</strong><i /><em>{format}</em>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="routing-gate"><img src="/twinbid-mark.svg" width="38" height="38" alt="" loading="lazy" /><span>TWINBID</span></div>
+                  <div className="route-result"><small>LIVE STATE</small><strong data-machine-label>{story[0].label}</strong><span><i /> Ready for delivery</span></div>
                 </div>
-                <div className="machine-output">
-                  <span>OUTPUT</span><strong>Focused delivery</strong><i />
-                </div>
+                <div className="routing-footer"><span>FILTER</span><span>ROUTE</span><span>LEARN</span><b>03 SIGNALS / 01 WORKSPACE</b></div>
               </div>
             </div>
           </div>
@@ -157,23 +163,25 @@ export default function Home() {
         <section className="product-section" id="product" aria-labelledby="product-title">
           <div className="page-shell product-intro reveal-group">
             <p className="section-kicker">The product, not a promise</p>
-            <h2 id="product-title">See the whole campaign.<br /><em>Then move.</em></h2>
+            <h2 id="product-title" data-kinetic>See the whole campaign.<br /><em>Then move.</em></h2>
             <p>TwinBid puts buying, creative preparation, traffic controls, and analytics in one continuous workspace.</p>
           </div>
           <ProductWorkspace />
         </section>
 
+        <FormatShowcase />
+
         <section className="editorial-features" id="capabilities" aria-labelledby="capabilities-title">
           <div className="page-shell feature-heading reveal-group">
             <p className="section-kicker">Built around campaign momentum</p>
-            <h2 id="capabilities-title">Less platform sprawl.<br />More signal.</h2>
+            <h2 id="capabilities-title" data-kinetic>Less platform sprawl.<br />More signal.</h2>
           </div>
 
           <article className="feature-chapter feature-access">
             <div className="page-shell chapter-grid">
               <div className="chapter-index">A</div>
               <div className="chapter-copy reveal-group">
-                <h3>Traffic access<br />without the maze.</h3>
+                <h3 data-kinetic>Traffic access<br />without the maze.</h3>
                 <p>One account opens access to inventory aggregated from hundreds of networks. The reach is broad; the workflow stays focused.</p>
               </div>
               <div className="inventory-stack" aria-label="Illustration of unified traffic inventory">
@@ -187,7 +195,7 @@ export default function Home() {
             <div className="page-shell chapter-grid">
               <div className="chapter-index">B</div>
               <div className="chapter-copy reveal-group">
-                <h3>Creative work<br />inside the launch.</h3>
+                <h3 data-kinetic>Creative work<br />inside the launch.</h3>
                 <p>Prepare, crop, and preview assets in the same place the campaign takes shape. Built-in AI tools support the work without hiding the controls.</p>
                 <ul className="feature-checks">
                   <li><Check aria-hidden="true" /> Format-aware preparation</li>
@@ -210,7 +218,7 @@ export default function Home() {
             <div className="page-shell chapter-grid">
               <div className="chapter-index">C</div>
               <div className="chapter-copy reveal-group">
-                <h3>Analytics that lead<br />to an action.</h3>
+                <h3 data-kinetic>Analytics that lead<br />to an action.</h3>
                 <p>Campaign statistics live beside campaign operations, so teams can understand delivery and adjust without decoding disconnected reports.</p>
               </div>
               <div className="pulse-chart" aria-label="Illustrative campaign analytics chart">
@@ -227,7 +235,7 @@ export default function Home() {
           <div className="offer-marquee" aria-hidden="true"><span /><span /></div>
           <div className="page-shell offer-inner">
             <p className="section-kicker">Your next campaign starts here</p>
-            <h2 id="offer-title"><span>+25%</span> to put<br />the first signal<br />in motion.</h2>
+            <h2 id="offer-title" data-kinetic><span>+25%</span> to put<br />the first signal<br />in motion.</h2>
             <p>Join TwinBid and receive +25% on your first deposit. One account, one balance, and a clearer route from idea to performance.</p>
             <div className="offer-actions">
               <a className="button button-ink magnetic" href={platformUrl}>Create an account <ArrowUpRight aria-hidden="true" /></a>

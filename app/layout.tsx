@@ -30,5 +30,11 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${manrope.variable} ${syne.variable}`}><body>{children}</body></html>;
+  const themeScript = `(function(){try{var allowed=['light','carbon','signal'];var query=new URLSearchParams(location.search).get('theme');var saved=localStorage.getItem('twinbid-theme');var theme=allowed.includes(query)?query:(allowed.includes(saved)?saved:'light');if(allowed.includes(query)){localStorage.setItem('twinbid-theme',query)}document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme==='carbon'?'dark':'light';var meta=document.querySelector('meta[name="theme-color"]');if(meta){meta.content=theme==='carbon'?'#0c110f':theme==='signal'?'#d7ff70':'#f2f4ef'}}catch(e){document.documentElement.dataset.theme='light';}})();`;
+  return (
+    <html lang="en" className={`${manrope.variable} ${syne.variable}`} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
+      <body>{children}</body>
+    </html>
+  );
 }
