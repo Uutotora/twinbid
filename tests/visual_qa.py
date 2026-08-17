@@ -42,7 +42,7 @@ with sync_playwright() as p:
 
     reduced = browser.new_page(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
     reduced.goto(BASE_URL, wait_until="networkidle")
-    duration = reduced.locator(".network-ring.ring-one").evaluate("el => getComputedStyle(el, '::after').animationDuration")
+    duration = reduced.locator(".bidstream-track").evaluate("el => getComputedStyle(el).animationDuration")
     assert duration in ("0s", "0.00001s", "1e-05s"), f"reduced motion not applied: {duration}"
     reduced.close()
 

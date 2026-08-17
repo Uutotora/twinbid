@@ -1,17 +1,49 @@
 import type { Metadata } from "next";
-import { FeatureGrid } from "./components/FeatureGrid";
+import { ArrowUpRight, Check, MoveRight, Sparkles } from "lucide-react";
 import { Header } from "./components/Header";
-import { HeroSignal } from "./components/HeroSignal";
-import { ProductFrame } from "./components/ProductFrame";
-import { ArrowLink, SectionHeading } from "./components/ui";
+import { MotionDirector } from "./components/MotionDirector";
+import { CampaignConsole, ProductWorkspace } from "./components/ProductExperience";
 
 export const metadata: Metadata = {
-  title: "TwinBid — Traffic intelligence for performance advertising",
+  title: "TwinBid — Performance traffic, in one intelligent workspace",
   description:
-    "Buy CPC and CPM traffic from 1M+ websites, build campaigns, prepare creatives with AI tools, and track performance in one dashboard.",
+    "Buy CPC and CPM traffic from 1M+ websites, launch campaigns, prepare creatives with AI tools, and analyze performance in one TwinBid workspace.",
 };
 
 const platformUrl = "https://twinbid.io/";
+
+const proof = [
+  ["1M+", "websites in reach"],
+  ["CPC / CPM", "flexible buying models"],
+  ["Hundreds", "of ad networks, one access point"],
+];
+
+const story = [
+  {
+    overline: "01 / ACCESS",
+    title: "One entrance to a fragmented market.",
+    copy: "Reach traffic aggregated from hundreds of advertising networks without rebuilding the same campaign across dozens of interfaces.",
+    label: "Traffic connected",
+  },
+  {
+    overline: "02 / QUALITY",
+    title: "Every signal passes through a quality layer.",
+    copy: "TwinBid filters suspicious activity before it becomes wasted attention, keeping campaign operations focused on useful traffic.",
+    label: "Traffic filtered",
+  },
+  {
+    overline: "03 / CONTROL",
+    title: "The campaign stays in your hands.",
+    copy: "Choose CPC or CPM, configure targeting and budgets, prepare creatives, and keep the entire launch path in one workspace.",
+    label: "Campaign live",
+  },
+  {
+    overline: "04 / PERFORMANCE",
+    title: "Learning becomes the next action.",
+    copy: "Read campaign analytics beside the controls that shape delivery, then act on what the signal is telling you.",
+    label: "Signal understood",
+  },
+];
 
 export default function Home() {
   const structuredData = {
@@ -27,218 +59,199 @@ export default function Home() {
 
   return (
     <>
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <MotionDirector />
       <Header />
       <main id="main">
-        <section className="hero section-shell" aria-labelledby="hero-title">
-          <div className="hero-glow" aria-hidden="true" />
-          <div className="hero-copy">
-            <p className="eyebrow" data-reveal>
-              Performance traffic infrastructure
-            </p>
-            <h1 id="hero-title" data-reveal>
-              Turn fragmented traffic into <span>campaign momentum.</span>
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="hero-noise" aria-hidden="true" />
+          <div className="page-shell hero-inner">
+            <div className="hero-kicker">
+              <span className="status-light" />
+              Performance traffic platform
+              <span className="hero-kicker-tail">One account · one balance · one view</span>
+            </div>
+
+            <h1 id="hero-title" className="hero-title" aria-label="Media buying moves at signal speed">
+              <span className="hero-word"><span>Media buying</span></span>
+              <span className="hero-word"><span>moves at</span></span>
+              <span className="hero-word hero-word-accent"><span>signal speed.</span></span>
             </h1>
-            <p className="hero-lede" data-reveal>
-              Buy CPC and CPM traffic from 1M+ websites. Launch campaigns,
-              prepare creatives with built-in AI tools, and track performance
-              from one focused workspace.
-            </p>
-            <div className="hero-actions" data-reveal>
-              <a className="button button-primary" href={platformUrl}>
-                Start with TwinBid <span aria-hidden="true">→</span>
-              </a>
-              <a className="button button-secondary" href="#platform">
-                Explore the platform
-              </a>
-            </div>
-            <ul className="hero-facts" aria-label="Platform highlights" data-reveal>
-              <li>
-                <strong>1M+</strong>
-                <span>websites in reach</span>
-              </li>
-              <li>
-                <strong>CPC + CPM</strong>
-                <span>buying models</span>
-              </li>
-              <li>
-                <strong>AI tools</strong>
-                <span>inside the workflow</span>
-              </li>
-            </ul>
-          </div>
-          <HeroSignal />
-        </section>
 
-        <section className="signal-strip" aria-label="TwinBid workflow">
-          <div className="section-shell signal-strip-inner">
-            <span>Traffic supply</span>
-            <i aria-hidden="true" />
-            <span>Quality filtering</span>
-            <i aria-hidden="true" />
-            <span>Campaign intelligence</span>
-            <i aria-hidden="true" />
-            <span>Performance</span>
-          </div>
-        </section>
-
-        <section className="platform-section section-shell" id="platform" aria-labelledby="platform-title">
-          <SectionHeading
-            eyebrow="One operating layer"
-            title="See the system. Control the outcome."
-            description="TwinBid brings traffic buying, campaign operations, creative preparation, and analytics into one continuous workflow."
-            id="platform-title"
-          />
-          <ProductFrame />
-        </section>
-
-        <section className="workflow section-shell" id="workflow" aria-labelledby="workflow-title">
-          <div className="workflow-intro">
-            <SectionHeading
-              eyebrow="How it works"
-              title="From signal to scale, without platform sprawl."
-              description="A deliberate path from inventory to insight. Each layer removes operational noise so your team can focus on the campaign."
-              id="workflow-title"
-            />
-            <ArrowLink href={platformUrl}>Open TwinBid</ArrowLink>
-          </div>
-          <ol className="workflow-rail">
-            <li data-reveal>
-              <span className="step-index">01</span>
-              <div>
-                <h3>Connect to the traffic ecosystem</h3>
-                <p>Reach inventory aggregated from hundreds of advertising networks through one account.</p>
-              </div>
-              <span className="step-state">Traffic</span>
-            </li>
-            <li data-reveal>
-              <span className="step-index">02</span>
-              <div>
-                <h3>Shape the campaign</h3>
-                <p>Choose CPC or CPM, configure targeting, set budgets, and prepare the creative.</p>
-              </div>
-              <span className="step-state">Control</span>
-            </li>
-            <li data-reveal>
-              <span className="step-index">03</span>
-              <div>
-                <h3>Filter and optimize</h3>
-                <p>TwinBid filters suspicious activity and directs delivery toward the most relevant segments and sources.</p>
-              </div>
-              <span className="step-state">Intelligence</span>
-            </li>
-            <li data-reveal>
-              <span className="step-index">04</span>
-              <div>
-                <h3>Read performance clearly</h3>
-                <p>Review campaign statistics in the same workspace and scale what is working.</p>
-              </div>
-              <span className="step-state">Performance</span>
-            </li>
-          </ol>
-        </section>
-
-        <section className="features-section section-shell" id="capabilities" aria-labelledby="features-title">
-          <SectionHeading
-            eyebrow="Built for campaign velocity"
-            title="Serious infrastructure, surprisingly direct to use."
-            description="Every capability supports the same goal: fewer operational gaps between an idea, a live campaign, and the data that guides the next move."
-            id="features-title"
-          />
-          <FeatureGrid />
-        </section>
-
-        <section className="creative-section section-shell" aria-labelledby="creative-title">
-          <div className="creative-copy">
-            <p className="eyebrow">Creative workflow</p>
-            <h2 id="creative-title">Prepare the asset where the campaign lives.</h2>
-            <p>
-              Upload an image, select the right area, fit it to the advertising format,
-              and preview the placement before moderation — all inside TwinBid.
-            </p>
-            <ul className="check-list">
-              <li>Built-in image editing</li>
-              <li>Format-aware cropping</li>
-              <li>Placement preview</li>
-            </ul>
-          </div>
-          <div className="creative-studio" aria-label="Illustration of the TwinBid creative preparation workflow" data-reveal>
-            <div className="studio-toolbar">
-              <span>Creative workspace</span>
-              <span className="live-dot">Preview</span>
-            </div>
-            <div className="studio-canvas">
-              <div className="crop-guides" aria-hidden="true"><i /><i /><i /><i /></div>
-              <div className="studio-creative">
-                <span>YOUR<br />CREATIVE</span>
-                <small>Format-ready</small>
+            <div className="bidstream" aria-hidden="true">
+              <div className="bidstream-track">
+                {["CPM · DISPLAY", "CPC · NATIVE", "QUALITY PASS", "TARGET MATCH", "CAMPAIGN READY", "CPM · DISPLAY", "CPC · NATIVE", "QUALITY PASS"].map((item, index) => (
+                  <span className="signal-pill" key={`${item}-${index}`}>{item}</span>
+                ))}
               </div>
             </div>
-            <div className="studio-footer">
-              <span>Canvas ratio</span>
-              <strong>Adaptive</strong>
-              <span className="studio-action">Preview placement →</span>
+
+            <div className="hero-lower">
+              <div className="hero-pitch">
+                <p className="hero-lede">
+                  Buy traffic from <strong>1M+ websites</strong>, build campaigns with AI-assisted creative tools, and understand performance without switching platforms.
+                </p>
+                <div className="hero-actions">
+                  <a className="button button-ink magnetic" href={platformUrl}>
+                    Start with TwinBid <ArrowUpRight aria-hidden="true" />
+                  </a>
+                  <a className="text-link" href="#product">See the workspace <MoveRight aria-hidden="true" /></a>
+                </div>
+              </div>
+              <CampaignConsole />
+            </div>
+          </div>
+          <a className="scroll-cue" href="#proof" aria-label="Scroll to platform facts">
+            <span>Scroll to follow the signal</span><i />
+          </a>
+        </section>
+
+        <section className="proof-strip" id="proof" aria-label="TwinBid platform facts">
+          <div className="page-shell proof-grid">
+            <p>Fragmented traffic.<br /><strong>One operating layer.</strong></p>
+            {proof.map(([value, label]) => (
+              <div className="proof-item" key={value}>
+                <strong>{value}</strong><span>{label}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="flow-story" id="workflow" aria-labelledby="flow-title">
+          <div className="flow-sticky">
+            <div className="page-shell flow-layout">
+              <div className="flow-copy">
+                <p className="section-kicker light">How TwinBid works</p>
+                <h2 id="flow-title">From market noise<br />to a clear move.</h2>
+                <div className="story-steps">
+                  {story.map((step, index) => (
+                    <article className={`story-step${index === 0 ? " is-active" : ""}`} data-story-step key={step.overline}>
+                      <span>{step.overline}</span>
+                      <h3>{step.title}</h3>
+                      <p>{step.copy}</p>
+                    </article>
+                  ))}
+                </div>
+                <div className="story-progress" aria-hidden="true"><i /></div>
+              </div>
+
+              <div className="signal-machine" aria-label="Visualization of traffic moving through TwinBid">
+                <div className="machine-grid" aria-hidden="true" />
+                <div className="machine-source source-a"><i />Publisher supply</div>
+                <div className="machine-source source-b"><i />Ad networks</div>
+                <div className="machine-source source-c"><i />Campaign intent</div>
+                <div className="machine-path path-a" /><div className="machine-path path-b" /><div className="machine-path path-c" />
+                <div className="machine-core">
+                  <img src="/twinbid-mark.svg" width="44" height="44" alt="" loading="lazy" />
+                  <span>TWINBID CORE</span>
+                  <strong data-machine-label>{story[0].label}</strong>
+                </div>
+                <div className="machine-output">
+                  <span>OUTPUT</span><strong>Focused delivery</strong><i />
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="final-cta section-shell" id="start" aria-labelledby="cta-title">
-          <div className="cta-orbit" aria-hidden="true"><i /><i /><i /></div>
-          <p className="eyebrow">Ready when you are</p>
-          <h2 id="cta-title">Put your next campaign in motion.</h2>
-          <p>
-            Join TwinBid and receive +25% on your first deposit. Start with one account,
-            one balance, and one clear view of your advertising.
-          </p>
-          <div className="hero-actions">
-            <a className="button button-primary" href={platformUrl}>
-              Create an account <span aria-hidden="true">→</span>
-            </a>
-            <a className="button button-secondary" href="https://t.me/GregTwinbid">
-              Contact support
-            </a>
+        <section className="product-section" id="product" aria-labelledby="product-title">
+          <div className="page-shell product-intro reveal-group">
+            <p className="section-kicker">The product, not a promise</p>
+            <h2 id="product-title">See the whole campaign.<br /><em>Then move.</em></h2>
+            <p>TwinBid puts buying, creative preparation, traffic controls, and analytics in one continuous workspace.</p>
           </div>
-          <small>Offer and account terms are provided in the TwinBid platform.</small>
+          <ProductWorkspace />
+        </section>
+
+        <section className="editorial-features" id="capabilities" aria-labelledby="capabilities-title">
+          <div className="page-shell feature-heading reveal-group">
+            <p className="section-kicker">Built around campaign momentum</p>
+            <h2 id="capabilities-title">Less platform sprawl.<br />More signal.</h2>
+          </div>
+
+          <article className="feature-chapter feature-access">
+            <div className="page-shell chapter-grid">
+              <div className="chapter-index">A</div>
+              <div className="chapter-copy reveal-group">
+                <h3>Traffic access<br />without the maze.</h3>
+                <p>One account opens access to inventory aggregated from hundreds of networks. The reach is broad; the workflow stays focused.</p>
+              </div>
+              <div className="inventory-stack" aria-label="Illustration of unified traffic inventory">
+                {["Native", "Display", "Push", "In-page", "Video"].map((item, i) => <span style={{"--i": i} as React.CSSProperties} key={item}>{item}<i /></span>)}
+                <b>1M+<small>websites</small></b>
+              </div>
+            </div>
+          </article>
+
+          <article className="feature-chapter feature-creative">
+            <div className="page-shell chapter-grid">
+              <div className="chapter-index">B</div>
+              <div className="chapter-copy reveal-group">
+                <h3>Creative work<br />inside the launch.</h3>
+                <p>Prepare, crop, and preview assets in the same place the campaign takes shape. Built-in AI tools support the work without hiding the controls.</p>
+                <ul className="feature-checks">
+                  <li><Check aria-hidden="true" /> Format-aware preparation</li>
+                  <li><Check aria-hidden="true" /> Placement preview</li>
+                  <li><Check aria-hidden="true" /> AI-assisted workflow</li>
+                </ul>
+              </div>
+              <div className="creative-canvas" aria-label="Illustrative creative preparation workspace">
+                <div className="canvas-top"><span>Creative / 1200 × 628</span><Sparkles aria-hidden="true" /></div>
+                <div className="canvas-stage">
+                  <div className="ad-art"><span>MAKE<br />THE<br />MOVE.</span><small>TWINBID</small></div>
+                  <div className="crop-frame"><i /><i /><i /><i /></div>
+                </div>
+                <div className="canvas-tools"><span>Crop</span><span>Fit</span><span>Preview</span><b>Ready</b></div>
+              </div>
+            </div>
+          </article>
+
+          <article className="feature-chapter feature-analytics">
+            <div className="page-shell chapter-grid">
+              <div className="chapter-index">C</div>
+              <div className="chapter-copy reveal-group">
+                <h3>Analytics that lead<br />to an action.</h3>
+                <p>Campaign statistics live beside campaign operations, so teams can understand delivery and adjust without decoding disconnected reports.</p>
+              </div>
+              <div className="pulse-chart" aria-label="Illustrative campaign analytics chart">
+                <div className="pulse-header"><span>Campaign signal</span><b>LIVE</b></div>
+                <div className="pulse-lines" aria-hidden="true"><i /><i /><i /><i /></div>
+                <div className="pulse-curve" aria-hidden="true"><span /><span /><span /><span /><span /></div>
+                <div className="pulse-caption"><span>Launch</span><span>Learning</span><span>Momentum</span></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section className="offer-section" aria-labelledby="offer-title">
+          <div className="offer-marquee" aria-hidden="true"><span /><span /></div>
+          <div className="page-shell offer-inner">
+            <p className="section-kicker">Your next campaign starts here</p>
+            <h2 id="offer-title"><span>+25%</span> to put<br />the first signal<br />in motion.</h2>
+            <p>Join TwinBid and receive +25% on your first deposit. One account, one balance, and a clearer route from idea to performance.</p>
+            <div className="offer-actions">
+              <a className="button button-ink magnetic" href={platformUrl}>Create an account <ArrowUpRight aria-hidden="true" /></a>
+              <a className="text-link" href="https://t.me/GregTwinbid">Talk to support <MoveRight aria-hidden="true" /></a>
+            </div>
+            <small>Offer and account terms are provided in the TwinBid platform.</small>
+          </div>
         </section>
       </main>
 
       <footer className="site-footer">
-        <div className="section-shell footer-grid">
-          <div className="footer-brand">
-            <a className="brand" href="#main" aria-label="TwinBid, back to top">
-              <img src="/twinbid-mark.svg" width="40" height="40" alt="" loading="lazy" />
-              <span translate="no">TwinBid</span>
-            </a>
-            <p>Traffic intelligence for focused advertising teams.</p>
-          </div>
-          <nav aria-label="Footer navigation">
-            <h2>Platform</h2>
-            <a href="#platform">Product</a>
-            <a href="#workflow">How it works</a>
-            <a href="#capabilities">Capabilities</a>
-          </nav>
-          <nav aria-label="Legal navigation">
-            <h2>Company</h2>
-            <a href="https://t.me/twinbid">Telegram</a>
-            <a href="https://twinbid.io/legal#privacy">Privacy policy</a>
-            <a href="https://twinbid.io/legal#terms">Terms of service</a>
-          </nav>
-          <div className="footer-action">
-            <h2>Campaign workspace</h2>
-            <a className="button button-secondary" href={platformUrl}>Sign in →</a>
-          </div>
+        <div className="page-shell footer-main">
+          <a className="brand footer-logo" href="#main" aria-label="TwinBid, back to top">
+            <img src="/twinbid-mark.svg" width="48" height="48" alt="" loading="lazy" />
+            <span translate="no">TwinBid</span>
+          </a>
+          <p>Performance traffic.<br />One intelligent workspace.</p>
+          <nav aria-label="Footer navigation"><a href="#product">Product</a><a href="#workflow">How it works</a><a href="#capabilities">Capabilities</a></nav>
+          <nav aria-label="Company links"><a href="https://t.me/twinbid">Telegram</a><a href="https://twinbid.io/legal#privacy">Privacy</a><a href="https://twinbid.io/legal#terms">Terms</a></nav>
+          <a className="footer-cta" href={platformUrl}>Open TwinBid <ArrowUpRight aria-hidden="true" /></a>
         </div>
-        <div className="section-shell footer-bottom">
-          <span>© 2026 TwinBid</span>
-          <span>Built for performance advertising</span>
-        </div>
+        <div className="page-shell footer-bottom"><span>© 2026 TwinBid</span><span>CPC · CPM · AI creative tools · Analytics</span></div>
       </footer>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
     </>
   );
 }

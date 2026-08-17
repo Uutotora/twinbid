@@ -1,76 +1,59 @@
-# TwinBid Design System
+# TwinBid — Signal Editorial System
 
-This file is the source of truth for the redesigned TwinBid marketing experience.
+## Thesis
 
-## Direction
+TwinBid turns fragmented advertising traffic into a campaign signal a media buyer can act on. The experience moves through three visual states: **paper / traffic**, **carbon / intelligence**, and **signal / performance**.
 
-**Concept:** Signal infrastructure — `Traffic → Intelligence → Optimization → Performance`.
+The signature motif is the **bidstream**: compact media-buying signals enter the product, pass through a controlled intelligence layer, and leave as focused delivery. Do not reintroduce concentric-orbit hero graphics, generic glass bento grids, or purple AI gradients.
 
-TwinBid should feel like a serious advertising operating layer: dark, precise, fast, and legible. The signature visual is a set of traffic signals converging into a controlled intelligence core and leaving as a measurable campaign path. Avoid crypto aesthetics, generic purple AI gradients, glass-card mosaics, and fake social proof.
+## Color
 
-## Brand palette
+| Role | Value |
+| --- | --- |
+| Paper | `#F2F4EF` |
+| Paper elevated | `#FBFCFA` |
+| Carbon | `#101412` |
+| Carbon elevated | `#181F1C` |
+| TwinBid mint | `#38D6BA` |
+| Soft mint | `#A8F2DF` |
+| Performance signal | `#D7FF70` |
+| Muted ink | `#5D6863` |
 
-| Role | Token | Value |
-| --- | --- | --- |
-| Primary | `--mint-400` | `#38D6BA` |
-| Primary hover | `--mint-300` | `#72F5D9` |
-| Primary deep | `--mint-700` | `#0B7567` |
-| Canvas | `--surface-base` | `#071011` |
-| Raised surface | `--surface-raised` | `#0B1516` |
-| Elevated surface | `--surface-elevated` | `#101C1D` |
-| Primary text | `--text-primary` | `#F4F8F7` |
-| Secondary text | `--text-secondary` | `#A7B7B4` |
-| Tertiary text | `--text-tertiary` | `#758684` |
-| Border | `--border-default` | `rgba(216,232,228,.16)` |
-| Focus | `--focus` | `#72F5D9` |
-
-Use glow only to communicate signal activity, never as general decoration.
+Mint retains brand recognition. Signal lime is reserved for outcomes, offers, and small kinetic data objects.
 
 ## Typography
 
-- Primary family: **Geologica Variable**, self-hosted by the framework at build time.
-- Utility/data: system monospace stack.
-- Display: fluid `clamp()` sizing, weight 540–590, tight optical tracking.
-- Body: 16px minimum on mobile, 1.6 line-height, controlled 60–75 character measure.
-- Metrics and technical labels use tabular monospace figures.
+- Display: **Syne Variable**, 600–750, compressed line height, negative tracking. Use for short editorial statements only.
+- Body/UI: **Manrope Variable**, 400–760. Use for navigation, descriptions, controls, and product UI.
+- Data: system monospace, tabular numerals where values align.
+- Hero: maximum three short lines; no forced `<br>` at responsive widths.
+- Body measure: 60–72 characters; mobile body never below 16px.
 
-## Shape and spacing
+## Layout
 
-- Spacing follows a 4/8px rhythm from `--space-1` through `--space-24`.
-- Controls: `--radius-md` (12px).
-- Standard cards: `--radius-card` (24px).
-- Editorial/product compositions: `--radius-feature` (32px).
-- Pills are reserved for status and compact metadata, not every control.
+- Fluid page width: 92vw, capped at 1500px.
+- Editorial asymmetry over equal cards.
+- Sections alternate full-bleed states instead of repeating the same container treatment.
+- Product UI is composed, enlarged, and cropped intentionally; it is always labelled illustrative.
+- Radius hierarchy: 10px controls, 16px panels, 26px compositions, 40px major product frames.
 
 ## Motion
 
-- Fast feedback: 140ms.
-- Standard state transition: 260ms.
-- Deliberate reveal: 560ms.
-- Primary easing: `cubic-bezier(.16,1,.3,1)`.
-- Continuous motion is limited to the hero signal system and pauses effectively under `prefers-reduced-motion`.
-- Animate transform/opacity only. Scroll-linked reveals use native CSS view timelines as progressive enhancement.
+- GSAP + ScrollTrigger is the single JavaScript motion stack.
+- One orchestrated hero entrance; one desktop pinned story; restrained reveal groups.
+- Continuous bidstream and route pulses use transform-only CSS animation.
+- Mobile removes pinning and parallax; content becomes a native vertical story.
+- Reduced motion renders the final readable state and disables continuous movement.
+- Never animate layout dimensions; avoid filter and blur animation.
 
-## Composition
+## Interaction and accessibility
 
-1. Hero thesis with live signal system.
-2. Compact workflow rail: Traffic → Quality → Intelligence → Performance.
-3. Product-first campaign cockpit.
-4. Ordered operating model.
-5. Editorial bento with distinct visual roles.
-6. Creative preparation studio.
-7. Focused final conversion moment.
+- 44px minimum touch targets.
+- Visible 3px focus indicator.
+- Native anchors for navigation and native details/summary for the mobile menu.
+- Semantic heading order, landmarks, skip link, explicit image dimensions, decorative icon labels.
+- Safe-area padding on fixed navigation and footer.
 
-## Accessibility and responsive rules
+## Verified content only
 
-- WCAG 2.2 AA contrast for normal text; 3:1 for meaningful non-text UI.
-- Visible 2px focus indicators and a keyboard skip link.
-- Native anchors, buttons, headings, lists, details/summary navigation, and landmarks.
-- Touch targets are at least 44px.
-- Safe-area insets apply to sticky navigation and lower mobile surfaces.
-- Mobile uses simplified motion and a purpose-built vertical product composition.
-- Validate at 320, 360, 375, 390, 430, 768, 1024, 1440, and 1920px.
-
-## Content integrity
-
-Only verified TwinBid claims may appear: CPC/CPM traffic, 1M+ websites, hundreds of ad networks, built-in creative/AI tools, traffic filtering, campaign analytics, and the current +25% first-deposit offer. Product interface compositions must be labelled illustrative and must not show invented performance results.
+Allowed claims: CPC and CPM buying, 1M+ websites, hundreds of ad networks, AI-assisted creative tools, traffic filtering, campaign analytics, and the current +25% first-deposit offer. Do not invent customer logos, ROI, awards, integrations, certifications, or testimonials.

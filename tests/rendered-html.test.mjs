@@ -19,7 +19,8 @@ test("server-renders the finished TwinBid experience", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
   const html = await response.text();
   assert.match(html, /TwinBid/);
-  assert.match(html, /Turn fragmented traffic into/);
+  assert.match(html, /Media buying/);
+  assert.match(html, /signal speed/);
   assert.match(html, /1M\+/);
   assert.match(html, /CPC/);
   assert.match(html, /CPM/);
@@ -30,10 +31,13 @@ test("server-renders the finished TwinBid experience", async () => {
 
 test("ships mobile, motion, and safe-area protections", async () => {
   const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
+  const motion = await readFile(new URL("../app/components/MotionDirector.tsx", import.meta.url), "utf8");
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /env\(safe-area-inset-top\)/);
   assert.match(css, /env\(safe-area-inset-bottom\)/);
   assert.match(css, /100svh/);
-  assert.match(css, /@media \(max-width: 23rem\)/);
+  assert.match(css, /@media \(max-width: 22rem\)/);
+  assert.match(motion, /ScrollTrigger/);
+  assert.match(motion, /prefers-reduced-motion/);
   assert.doesNotMatch(css, /transition:\s*all/);
 });

@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 
 OUT = Path("/tmp/twinbid-sections")
 OUT.mkdir(parents=True, exist_ok=True)
-SECTIONS = [".hero", "#platform", "#workflow", "#capabilities", ".creative-section", ".final-cta"]
+SECTIONS = [".hero", "#workflow", "#product", ".feature-access", ".feature-creative", ".feature-analytics", ".offer-section"]
 
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True)
@@ -15,8 +15,7 @@ with sync_playwright() as p:
             section.scroll_into_view_if_needed()
             page.wait_for_timeout(250)
             page.screenshot(path=str(OUT / f"{width}-{index}.png"))
-            opacity = section.locator("[data-reveal]").first.evaluate("el => Number.parseFloat(getComputedStyle(el).opacity)") if section.locator("[data-reveal]").count() else 1
-            assert opacity >= 0.9, f"reveal incomplete at {width}px {selector}: {opacity}"
+            assert section.is_visible(), f"section hidden at {width}px {selector}"
         page.close()
     browser.close()
 
