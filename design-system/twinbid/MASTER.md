@@ -4,7 +4,7 @@
 
 TwinBid turns fragmented advertising traffic into a campaign signal a media buyer can act on. The experience moves through three visual states: **paper / traffic**, **carbon / intelligence**, and **signal / performance**.
 
-The signature motif is the **bidstream**: one uninterrupted operating tape carries verified media-buying data across the full viewport, passes through a free-standing color-block intelligence layer, and leaves as focused delivery. The tape is a continuous system, never a row of disconnected badges. On mobile it intentionally dissolves through the viewport edges. Do not reintroduce concentric-orbit graphics, thin technical schematics, framed diagrams, generic glass bento grids, or purple AI gradients.
+The signature motif is the **bidstream**: one uninterrupted operating tape carries verified media-buying data across the full viewport, passes through a free-standing color-block intelligence layer, and leaves as focused delivery. In the hero it is a dedicated horizontal beat between the headline and product proof, with protected clear space above and below; it must never cover the dashboard. The tape is a continuous system, never a row of disconnected badges. On mobile it may tilt slightly and dissolve through the viewport edges. Do not reintroduce concentric-orbit graphics, thin technical schematics, framed diagrams, generic glass bento grids, or purple AI gradients.
 
 ## Theme canvases
 

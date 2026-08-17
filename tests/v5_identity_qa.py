@@ -26,6 +26,11 @@ with sync_playwright() as p:
             headline = page.locator(".hero-title").bounding_box()
             assert headline and headline["x"] >= 0 and headline["x"] + headline["width"] <= width + 1
 
+            tape_box = page.locator(".bidstream").bounding_box()
+            console_box = page.locator(".campaign-console").bounding_box()
+            assert tape_box and console_box
+            assert tape_box["y"] + tape_box["height"] <= console_box["y"] - 8, f"tape overlaps product UI {theme} {width}"
+
             items = page.locator(".bidstream-group").first.locator(".signal-pill")
             for index in range(items.count() - 1):
                 left = items.nth(index).bounding_box()
